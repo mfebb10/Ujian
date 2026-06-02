@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Time - Sakura!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+:root{
+--oren:#FF9F43;--ijo:#26de81;--biru:#45aaf2;--ungu:#a55eea;--merah:#fc5c65;--kuning:#fed330;
+--pink:#fd79a8;--hijau:#00b894;--biru2:#0984e3;
+--sakura:#ffb7b2;--sakura2:#ffd3d3;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#ff9a9e 0%,#fecfef 50%,#a18cd1 100%);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;overflow-x:hidden;}
+.bg-decoration{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:hidden;}
+.sakura-bg{position:absolute;font-size:3rem;animation:sakuraFall 6s linear infinite;opacity:0.7;}
+.sakura-bg:nth-child(1){top:10%;left:5%;animation-delay:0s;font-size:2.5rem;}
+.sakura-bg:nth-child(2){top:30%;right:10%;animation-delay:2s;}
+.sakura-bg:nth-child(3){top:50%;left:15%;animation-delay:4s;font-size:2rem;}
+.sakura-bg:nth-child(4){top:70%;right:20%;animation-delay:1s;font-size:2.2rem;}
+.sakura-bg:nth-child(5){top:85%;left:5%;animation-delay:3s;font-size:1.8rem;}
+.sakura-bg:nth-child(6){top:15%;right:30%;animation-delay:5s;font-size:1.5rem;}
+@keyframes sakuraFall{0%{transform:translateY(-10vh) rotate(0deg);opacity:0;}10%{opacity:0.8;}100%{transform:translateY(110vh) rotate(360deg);opacity:0;}}
+.container{background:rgba(255,255,255,0.95);width:100%;max-width:520px;border-radius:40px;padding:40px;box-shadow:0 25px 0 rgba(0,0,0,0.08),0 35px 60px rgba(0, 0, 0, 0.15),0 0 0 8px rgba(255,255,255,0.5);position:relative;animation:bounceIn 0.8s cubic-bezier(0.68,-0.55,0.265,1.55);}
+@keyframes bounceIn{0%{opacity:0;transform:scale(0.3) translateY(80px);}60%{transform:scale(1.1) translateY(-20px);}100%{opacity:1;transform:scale(1) translateY(0);}}
+.sakura{margin-bottom:15px;text-align:center;}
+.sakura-emoji{font-size:7rem;display:block;margin:0 auto 10px;animation:sakuraDance 2s ease-in-out infinite;}
+@keyframes sakuraDance{0%,100%{transform:translateY(0) rotate(0deg) scale(1);}25%{transform:translateY(-10px) rotate(-5deg) scale(1.05);}50%{transform:translateY(0) rotate(0deg) scale(1);}75%{transform:translateY(-10px) rotate(5deg) scale(1.05);}}
+.mascot-shadow{font-size:2rem;margin-top:-10px;text-align:center;}
+.cloud{background:linear-gradient(135deg,#fff5f5,#ffe3e3);padding:18px 28px;border-radius:25px;display:inline-block;margin-bottom:25px;box-shadow:0 8px 20px rgba(253,121,168,0.2);position:relative;animation:pulse 2s ease-in-out infinite;}
+.cloud:before,.cloud:after{content:'';position:absolute;background:inherit;border-radius:50%;}
+.cloud:before{width:40px;height:40px;top:-20px;left:20px;}
+.cloud:after{width:30px;height:30px;top:-15px;right:30px;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+.title{font-family:'Fredoka One',cursive;font-size:2.9rem;text-align:center;margin-bottom:8px;
+background:-webkit-linear-gradient(45deg,#FF9F43,#fc5c65,#a55eea);-webkit-background-clp:text;-webkit-text-fill-color:transparent;
+text-shadow:none;filter:drop-shadow(3px 3px 0 var(--kuning));
+}
+.subtitle{font-size:1.15rem;color:#636e72;margin-bottom:32px;text-align:center;font-weight:600;}
+.input-group{margin-bottom:22px;position:relative;}
+.input-group label{display:flex;align-items:center;font-weight:700;margin-bottom:10px;font-size:1.1rem;margin-left:8px;}
+.input-group label span{font-size:1.4rem;margin-right:8px;}
+.input-group input{width:100%;padding:18px 22px;border:4px solid #dfe6e9;border-radius:22px;font-size:1.1rem;font-family:'Nunito',sans-serif;font-weight:600;outline:none;transition:all 0.3s;background:#f8f9fa;}
+.input-group input:focus{border-color:var(--biru);box-shadow:0 0 0 5px rgba(69,170,242,0.2);background:#fff;transform:scale(1.02);}
+.input-group.nama input{border-color:var(--pink);}
+.input-group.nama input:focus{border-color:var(--pink);box-shadow:0 0 0 5px rgba(253,121,168,0.2);}
+.input-group.kelas input{border-color:var(--sakura);}
+.input-group.kelas input:focus{border-color:var(--sakura);box-shadow:0 0 0 5px rgba(255,183,178,0.2);}
+.btn-masuk{width:100%;background:linear-gradient(135deg,var(--pink),#e84393);color:white;border:none;padding:20px 40px;font-size:1.7rem;font-family:'Fredoka One',cursive;border-radius:60px;cursor:pointer;box-shadow:0 10px 0 #c44569,0 15px 25px rgba(253,121,168,0.4);transition:all 0.2s;margin-top:18px;position:relative;overflow:hidden;}
+.btn-masuk:before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:shine 2s infinite;}
+@keyframes shine{0%{left:-100%;}100%{left:100%;}}
+.btn-masuk:hover{transform:translateY(-5px);box-shadow:0 15px 0 #c44569,0 20px 30px rgba(253,121,168,0.5);}
+.btn-masuk:active{transform:translateY(8px);box-shadow:0 5px 0 #c44569,0 8px 15px rgba(253,121,168,0.3);}
+.tips{text-align:center;margin-top:20px;font-size:0.9rem;color:#b2bec3;font-style:italic;}
+.tips span{color:var(--merah);}
+.dec-bottom{position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);display:flex;gap:15px;}
+.dec-bottom span{width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:20px 0 0 var(--sakura),40px 0 0 var(--biru);}
+.dec-bottom span:nth-child(2){background:var(--sakura);box-shadow:20px 0 0 var(--pink),40px 0 0 var(--merah);}
+.dec-bottom span:nth-child(3){background:var(--biru);box-shadow:20px 0 0 var(--kuning),40px 0 0 var(--ungu);}
+@media(max-width:540px){.container{padding:28px;margin:15px;}.title{font-size:2.3rem;}.sakura-emoji{font-size:5rem;}}
+</style>
+</head>
+<body>
+<div class="bg-decoration">
+<div class="sakura-bg">🌸</div>
+<div class="sakura-bg">🌸</div>
+<div class="sakura-bg">🌸</div>
+<div class="sakura-bg">🌸</div>
+<div class="sakura-bg">🌸</div>
+<div class="sakura-bg">🌸</div>
+</div>
+<div class="container">
+<div class="sakura">
+<div class="sakura-emoji">🌸</div>
+</div>
+<h1 class="title">QUIZ TIME!</h1>
+<p class="subtitle">Yuk uji kemampuan HTML, CSS & PHP!</p>
+<div class="input-group nama">
+<label>👤 <span>Nama</span></label>
+<input type="text" id="input-nama" placeholder="Nama Lengkap">
+</div>
+<div class="input-group kelas" placeholder="Kamu Kelas Berapa??">
+<label>🏫 <span>Kelas</span></label>
+<input type="text" id="input-kelas">
+</div>
+<button class="btn-masuk" onclick="location.href='guiz1.html'">🚀 GASSSS!</button>
+<p class="tips">💡 Isi dengan benar ya, jangan asal!</p>
+<div class="dec-bottom"><span></span></div>
+</div>
+<script>
+function masukQuiz(){
+let nama=document.getElementById('input-nama').value.trim();
+let kelas=document.getElementById('input-kelas').value.trim();
+if(!nama||!kelas){
+alert("😱 Eh jangan kosong dong! Isi dulu!");
+return;
+}
+localStorage.setItem('quizNama',nama);
+localStorage.setItem('quizKelas',kelas);
+window.location.href='quiz.html';
+}
+</script>
+</body>
+</html>
